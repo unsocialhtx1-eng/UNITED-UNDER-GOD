@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>United Under God ✝</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(to bottom, #001f3f, #0074D9);
+      color: #fff;
+      margin: 0; padding: 0;
+      text-align: center;
+    }
+    header {
+      background: #111;
+      color: gold;
+      padding: 2rem;
+      border-bottom: 5px solid gold;
+    }
+    header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    header p { font-style: italic; }
+    section {
+      background: rgba(255, 255, 255, 0.9);
+      color: #000;
+      margin: 2rem auto;
+      padding: 2rem;
+      max-width: 900px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 { color: #001f3f; }
+    .btn {
+      background: gold;
+      color: #000;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn:hover { background: #ffd700; }
+    textarea, input {
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 8px;
+    }
+    ul { list-style: none; padding: 0; }
+    footer {
+      background: #111;
+      color: #ccc;
+      padding: 1rem;
+      margin-top: 2rem;
+      border-top: 3px solid gold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>✝ United Under God ✝</h1>
+    <p>“If God is for us, who can be against us?” – Romans 8:31</p>
+  </header>
+
+  <section id="bible">
+    <h2>📖 Ethiopian Orthodox Canon (English)</h2>
+    <p>The Ethiopian Orthodox Church recognizes 81 books. Some are now available in English. More are being translated.</p>
+    <ul>
+      <li><a href="https://archive.org/details/cu31924060029984" target="_blank">📖 Jubilees (English PDF)</a></li>
+      <li><a href="https://archive.org/details/bookenochtransl00dillgoog" target="_blank">📖 1 Enoch (English PDF)</a></li>
+      <li><a href="http://web.archive.org/web/20070914145336/http:/members.aol.com/abaselama/meqabi.html" target="_blank">📖 Meqabyan I</a></li>
+      <li><a href="http://web.archive.org/web/20050302175726/members.aol.com/abaselama/meqab2.html" target="_blank">📖 Meqabyan II</a></li>
+      <li><a href="http://web.archive.org/web/20050426125913/members.aol.com/abaselama/meqab3.html" target="_blank">📖 Meqabyan III</a></li>
+    </ul>
+    <p>Follow progress of a full translation at the <a href="https://ethiopianorthodoxbible.wordpress.com" target="_blank">Ethiopian Orthodox Bible Project</a>.</p>
+  </section>
+
+  <section id="prayer-wall">
+    <h2>🙏 Prayer Wall</h2>
+    <p>Write your prayer below. It will appear for others to pray with you.</p>
+
+    <form id="prayerForm">
+      <input type="text" id="name" placeholder="Your name (optional)" style="width:60%;"><br><br>
+      <textarea id="prayerText" placeholder="Write your prayer..." style="width:80%; height:80px;"></textarea><br>
+      <button type="submit" class="btn">Post Prayer</button>
+    </form>
+
+    <div id="prayerList" style="margin-top:2rem; text-align:left; max-width:700px; margin:auto;">
+      <h3>🙏 Prayers from the Community</h3>
+      <ul id="prayers"></ul>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>🎮 Bible Quiz</h2>
+    <p>Test your knowledge of God’s Word!</p>
+    <div id="quiz-container">
+      <p id="question"></p>
+      <div id="answers"></div>
+      <button id="nextBtn" class="btn" style="display:none;">Next</button>
+      <p id="result" style="font-weight:bold;"></p>
+    </div>
+  </section>
+
+  <section id="share">
+    <h2>📢 Share This Movement</h2>
+    <p>Spread the word and unite people under God.</p>
+    <button class="btn" onclick="shareSite()">Share</button>
+  </section>
+
+  <footer>
+    <p>✝ Glory to God Forever ✝</p>
+  </footer>
+
+  <script>
+    // Prayer Wall Protection
+    const bannedWords = ["badword1", "badword2", "curseword", "hate"];
+    let lastPostTime = 0;
+
+    document.getElementById("prayerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let now = Date.now();
+      if (now - lastPostTime < 10000) {
+        alert("⚠️ Please wait before posting another prayer.");
+        return;
+      }
+
+      let name = document.getElementById("name").value || "Anonymous";
+      let text = document.getElementById("prayerText").value;
+
+      name = name.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      text = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      let lowerText = text.toLowerCase();
+      for (let word of bannedWords) {
+        if (lowerText.includes(word)) {
+          alert("⚠️ Please keep prayers respectful.");
+          return;
+        }
+      }
+
+      if (text.trim() === "") return;
+
+      let li = document.createElement("li");
+      li.style.padding = "10px";
+      li.style.marginBottom = "10px";
+      li.style.background = "#f9f9f9";
+      li.style.border = "1px solid #ccc";
+      li.innerHTML = "<b>" + name + ":</b> " + text;
+
+      document.getElementById("prayers").prepend(li);
+
+      document.getElementById("prayerForm").reset();
+      lastPostTime = now;
+    });
+
+    // Bible Quiz
+    const quizData = [
+      {
+        question: "Who built the ark?",
+        answers: ["Moses", "Noah", "Abraham", "David"],
+        correct: "Noah"
+      },
+      {
+        question: "Where was Jesus born?",
+        answers: ["Nazareth", "Bethlehem", "Jerusalem", "Galilee"],
+        correct: "Bethlehem"
+      },
+      {
+        question: "Who was swallowed by a big fish?",
+        answers: ["Jonah", "Paul", "Peter", "Elijah"],
+        correct: "Jonah"
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      let q = quizData[currentQuestion];
+      document.getElementById("question").innerText = q.question;
+      let answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+      q.answers.forEach(a => {
+        let btn = document.createElement("button");
+        btn.classList.add("btn");
+        btn.style.margin = "5px";
+        btn.innerText = a;
+        btn.onclick = () => checkAnswer(a);
+        answersDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(answer) {
+      let q = quizData[currentQuestion];
+      let result = document.getElementById("result");
+      if (answer === q.correct) {
+        result.innerText = "✅ Correct!";
+        score++;
+      } else {
+        result.innerText = "❌ Wrong! Correct answer: " + q.correct;
+      }
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", function() {
+      currentQuestion++;
+      document.getElementById("result").innerText = "";
+      this.style.display = "none";
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("question").innerText = "Quiz Complete!";
+        document.getElementById("answers").innerHTML = "";
+        document.getElementById("result").innerText = "You scored " + score + " / " + quizData.length;
+      }
+    });
+
+    loadQuestion();
+
+    // Share button
+    function shareSite() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'United Under God',
+          text: 'Join us in prayer and unity under God!',
+          url: window.location.href
+        });
+      } else {
+        alert("Copy this link and share: " + window.location.href);
+      }
+    }
+  </script>
+
+</body>
+</html>
